@@ -1,0 +1,828 @@
+# EMIT Auth API - DDD Collection
+# Compatible con Bruno, Insomnia, VS Code REST Client y otros clientes HTTP
+
+# ===========================================
+# CONFIGURACIÓN BASE
+# ===========================================
+@baseUrl = http://auth-api.emit.local
+@contentType = application/json
+
+# ===========================================
+# VARIABLES DE PRUEBA
+# ===========================================
+@testEmail = test@example.com
+@testName = Test User
+@testPassword = Password123
+@userId = 1
+@accessToken = 
+@refreshToken = 
+@verificationToken = 
+@resetToken = 
+
+# ===========================================
+# ENDPOINTS PÚBLICOS
+# ===========================================
+
+### 🏠 Bienvenida
+GET {{baseUrl}}/
+Accept: {{contentType}}
+
+### 💚 Health Check
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 📊 Status API
+GET {{baseUrl}}/api/status
+Accept: {{contentType}}
+
+# ===========================================
+# GENERACIÓN DE TOKENS CLI
+# ===========================================
+
+### 1. Generar Token CLI (Válido)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "client_name": "Cliente de Prueba",
+  "expires_in_days": 30,
+  "created_by": "admin",
+  "notes": "Token de prueba para desarrollo"
+}
+
+### 2. Generar Token CLI (Sin Notas)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "client_name": "Cliente Sin Notas",
+  "expires_in_days": 7,
+  "created_by": "admin"
+}
+
+### 3. Generar Token CLI (Expiración Larga)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "client_name": "Cliente de Larga Duración",
+  "expires_in_days": 365,
+  "created_by": "admin",
+  "notes": "Token para integración de larga duración"
+}
+
+### 4. Generar Token CLI (Sin Autorización)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+
+{
+  "client_name": "Cliente Sin Auth",
+  "expires_in_days": 30
+}
+
+### 5. Generar Token CLI (Datos Inválidos - Sin Nombre)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "expires_in_days": 30,
+  "created_by": "admin"
+}
+
+### 6. Generar Token CLI (Datos Inválidos - Expiración Negativa)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "client_name": "Cliente Inválido",
+  "expires_in_days": -5,
+  "created_by": "admin"
+}
+
+### 7. Generar Token CLI (Datos Inválidos - Expiración Muy Larga)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "client_name": "Cliente Inválido",
+  "expires_in_days": 500,
+  "created_by": "admin"
+}
+
+### 8. Generar Token CLI (JSON Inválido)
+POST {{baseUrl}}/api/tokens
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+  "invalid": "json"
+}
+
+# ===========================================
+# VALIDACIÓN DE TOKENS CLI
+# ===========================================
+
+### 🔐 Validar Token CLI (Válido)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### 🔐 Validar Token CLI (Expirado)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### 🔐 Validar Token CLI (Inactivo)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### 🔐 Validar Token CLI (No Existe)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "00000000-0000-0000-0000-000000000000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### 🔐 Validar Token CLI (Windows)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "windows"
+}
+
+### 🔐 Validar Token CLI (macOS)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "macos"
+}
+
+### ❌ Validar Token CLI (JSON Inválido)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "invalid": "json"
+}
+
+### ❌ Validar Token CLI (Sin Token)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### ❌ Validar Token CLI (Sin User-Agent)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### ❌ Validar Token CLI (User-Agent Incorrecto)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: curl/7.68.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "linux"
+}
+
+### ❌ Validar Token CLI (Content-Type Incorrecto)
+POST {{baseUrl}}/validate
+Content-Type: text/plain
+User-Agent: emit-cli/0.3.0
+
+token=550e8400-e29b-41d4-a716-446655440000&version=0.3.0&timestamp=1695686400&platform=linux
+
+### ❌ Validar Token CLI (Plataforma Inválida)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1695686400,
+  "platform": "invalid-platform"
+}
+
+### ❌ Validar Token CLI (Timestamp Inválido)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": "invalid-timestamp",
+  "platform": "linux"
+}
+
+### ❌ Validar Token CLI (Timestamp Muy Antiguo)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 1000000000,
+  "platform": "linux"
+}
+
+### ❌ Validar Token CLI (Timestamp Futuro)
+POST {{baseUrl}}/validate
+Content-Type: {{contentType}}
+User-Agent: emit-cli/0.3.0
+
+{
+  "token": "550e8400-e29b-41d4-a716-446655440000",
+  "version": "0.3.0",
+  "timestamp": 9999999999,
+  "platform": "linux"
+}
+
+# ===========================================
+# AUTENTICACIÓN
+# ===========================================
+
+### 🔐 Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+
+### 🔐 Login (Credenciales Incorrectas)
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "{{testEmail}}",
+  "password": "wrongpassword"
+}
+
+### 👤 Registro de Usuario
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "{{testName}}",
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+
+### 👤 Registro de Usuario (Datos Inválidos)
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "T",
+  "email": "invalid-email",
+  "password": "123"
+}
+
+### 🔄 Refresh Token
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: {{contentType}}
+
+{
+  "refresh_token": "{{refreshToken}}"
+}
+
+### 🚪 Logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{accessToken}}
+
+### 👤 Obtener Usuario Actual
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### 👤 Obtener Usuario Actual (Sin Token)
+GET {{baseUrl}}/api/auth/me
+
+# ===========================================
+# VERIFICACIÓN DE EMAIL
+# ===========================================
+
+### 📧 Verificar Email
+POST {{baseUrl}}/api/auth/verify-email
+Content-Type: {{contentType}}
+
+{
+  "token": "{{verificationToken}}"
+}
+
+### 📧 Verificar Email (Token Inválido)
+POST {{baseUrl}}/api/auth/verify-email
+Content-Type: {{contentType}}
+
+{
+  "token": "00000000-0000-0000-0000-000000000000"
+}
+
+### 📧 Reenviar Verificación
+POST {{baseUrl}}/api/auth/resend-verification
+Content-Type: {{contentType}}
+
+{
+  "email": "{{testEmail}}"
+}
+
+### 📧 Reenviar Verificación (Email No Existe)
+POST {{baseUrl}}/api/auth/resend-verification
+Content-Type: {{contentType}}
+
+{
+  "email": "nonexistent@example.com"
+}
+
+# ===========================================
+# RECUPERACIÓN DE CONTRASEÑA
+# ===========================================
+
+### 🔑 Forgot Password
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: {{contentType}}
+
+{
+  "email": "{{testEmail}}"
+}
+
+### 🔑 Forgot Password (Email No Existe)
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: {{contentType}}
+
+{
+  "email": "nonexistent@example.com"
+}
+
+### 🔑 Reset Password
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: {{contentType}}
+
+{
+  "token": "{{resetToken}}",
+  "password": "NewPassword123"
+}
+
+### 🔑 Reset Password (Token Inválido)
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: {{contentType}}
+
+{
+  "token": "00000000-0000-0000-0000-000000000000",
+  "password": "NewPassword123"
+}
+
+### 🔑 Reset Password (Contraseña Inválida)
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: {{contentType}}
+
+{
+  "token": "{{resetToken}}",
+  "password": "123"
+}
+
+# ===========================================
+# GESTIÓN DE USUARIOS (Endpoints Existentes)
+# ===========================================
+
+### 👥 Obtener Usuarios Activos
+GET {{baseUrl}}/api/users/active
+Accept: {{contentType}}
+
+### 🔍 Obtener Usuario por ID
+GET {{baseUrl}}/api/users/{{userId}}
+Accept: {{contentType}}
+
+### 🔍 Obtener Usuario por ID (No Existe)
+GET {{baseUrl}}/api/users/999
+Accept: {{contentType}}
+
+### ✏️ Actualizar Nombre de Usuario
+PUT {{baseUrl}}/api/users/{{userId}}/name
+Content-Type: {{contentType}}
+
+{
+  "name": "Usuario Actualizado"
+}
+
+### 🔐 Autenticar Usuario (Endpoint Original)
+POST {{baseUrl}}/api/users/authenticate
+Content-Type: {{contentType}}
+
+{
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+
+# ===========================================
+# HISTORIAL DE SALUD
+# ===========================================
+
+### 📊 Último Estado de Salud
+GET {{baseUrl}}/api/health/latest
+Accept: {{contentType}}
+
+### 📈 Historial de Salud (Última Semana)
+GET {{baseUrl}}/api/health/history?from=2025-01-19&to=2025-01-26
+Accept: {{contentType}}
+
+### 📈 Historial de Salud (Último Mes)
+GET {{baseUrl}}/api/health/history?from=2024-12-26&to=2025-01-26
+Accept: {{contentType}}
+
+# ===========================================
+# NOTIFICACIONES
+# ===========================================
+
+### 🔔 Enviar Alerta
+POST {{baseUrl}}/api/notifications/alert
+Content-Type: {{contentType}}
+
+{
+  "message": "Sistema en mantenimiento programado"
+}
+
+### 🔔 Enviar Alerta con Contexto
+POST {{baseUrl}}/api/notifications/alert
+Content-Type: {{contentType}}
+
+{
+  "message": "Mantenimiento programado del servidor",
+  "context": {
+    "duration": "2 hours",
+    "affected_services": ["API", "Database", "Redis"],
+    "severity": "high"
+  }
+}
+
+### 🧪 Notificación de Prueba
+POST {{baseUrl}}/api/notifications/test
+Content-Type: {{contentType}}
+
+# ===========================================
+# CASOS DE PRUEBA DE VALIDACIÓN
+# ===========================================
+
+### ❌ Registro (Email Duplicado)
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Another User",
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+
+### ❌ Registro (Sin Datos)
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Registro (Datos Incompletos)
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "email": "incomplete@example.com"
+}
+
+### ❌ Login (Sin Datos)
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Refresh Token (Sin Token)
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Refresh Token (Token Inválido)
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: {{contentType}}
+
+{
+  "refresh_token": "00000000-0000-0000-0000-000000000000"
+}
+
+### ❌ Verificar Email (Sin Token)
+POST {{baseUrl}}/api/auth/verify-email
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Reenviar Verificación (Sin Email)
+POST {{baseUrl}}/api/auth/resend-verification
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Forgot Password (Sin Email)
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: {{contentType}}
+
+{}
+
+### ❌ Reset Password (Sin Datos)
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: {{contentType}}
+
+{}
+
+# ===========================================
+# CASOS DE PRUEBA DE RENDIMIENTO
+# ===========================================
+
+### 🚀 Health Check (Múltiples Requests)
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 🚀 Health Check (Múltiples Requests)
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 🚀 Health Check (Múltiples Requests)
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 🚀 Health Check (Múltiples Requests)
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 🚀 Health Check (Múltiples Requests)
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+# ===========================================
+# CASOS DE PRUEBA DE ESTRÉS
+# ===========================================
+
+### 🔥 Crear Múltiples Usuarios
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "User 1",
+  "email": "user1@example.com",
+  "password": "Password123"
+}
+
+### 🔥 Crear Múltiples Usuarios
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "User 2",
+  "email": "user2@example.com",
+  "password": "Password123"
+}
+
+### 🔥 Crear Múltiples Usuarios
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "User 3",
+  "email": "user3@example.com",
+  "password": "Password123"
+}
+
+### 🔥 Crear Múltiples Usuarios
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "User 4",
+  "email": "user4@example.com",
+  "password": "Password123"
+}
+
+### 🔥 Crear Múltiples Usuarios
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "User 5",
+  "email": "user5@example.com",
+  "password": "Password123"
+}
+
+# ===========================================
+# CASOS DE PRUEBA DE SEGURIDAD
+# ===========================================
+
+### 🔒 SQL Injection Test
+GET {{baseUrl}}/api/users/1'; DROP TABLE users; --
+Accept: {{contentType}}
+
+### 🔒 XSS Test
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "<script>alert('XSS')</script>",
+  "email": "xss@example.com",
+  "password": "Password123"
+}
+
+### 🔒 Path Traversal Test
+GET {{baseUrl}}/api/users/../../../etc/passwd
+Accept: {{contentType}}
+
+### 🔒 Large Payload Test
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "A".repeat(10000),
+  "email": "large@example.com",
+  "password": "Password123"
+}
+
+# ===========================================
+# CASOS DE PRUEBA DE HEADERS
+# ===========================================
+
+### 📋 Request con Headers Personalizados
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+X-Custom-Header: Test-Value
+X-Request-ID: 12345
+User-Agent: EMIT-Auth-Test-Client/1.0
+
+### 📋 Request con Content-Type Incorrecto
+POST {{baseUrl}}/api/auth/register
+Content-Type: text/plain
+
+name=Test User&email=test@example.com&password=Password123
+
+### 📋 Request sin Content-Type
+POST {{baseUrl}}/api/auth/register
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "Password123"
+}
+
+# ===========================================
+# CASOS DE PRUEBA DE MÉTODOS HTTP
+# ===========================================
+
+### 🚫 Método No Permitido (DELETE en Health)
+DELETE {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 🚫 Método No Permitido (PATCH en Auth)
+PATCH {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "test@example.com",
+  "password": "Password123"
+}
+
+### 🚫 Método No Permitido (OPTIONS)
+OPTIONS {{baseUrl}}/api/auth/login
+Accept: {{contentType}}
+
+# ===========================================
+# CASOS DE PRUEBA DE CÓDIGOS DE ESTADO
+# ===========================================
+
+### ✅ 200 OK
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### ✅ 201 Created
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "New User",
+  "email": "newuser@example.com",
+  "password": "Password123"
+}
+
+### ❌ 400 Bad Request
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "T",
+  "email": "invalid-email",
+  "password": "123"
+}
+
+### ❌ 401 Unauthorized
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "test@example.com",
+  "password": "wrongpassword"
+}
+
+### ❌ 404 Not Found
+GET {{baseUrl}}/api/users/999
+Accept: {{contentType}}
+
+### ❌ 405 Method Not Allowed
+DELETE {{baseUrl}}/health
+Accept: {{contentType}}
+
+# ===========================================
+# NOTAS DE USO
+# ===========================================
+
+# 1. Asegúrate de que el servidor esté ejecutándose en http://localhost:8080
+# 2. Ejecuta las migraciones antes de probar los endpoints de usuarios
+# 3. Algunos tests requieren que existan usuarios en la base de datos
+# 4. Los tests de concurrencia pueden mostrar comportamientos interesantes
+# 5. Los tests de seguridad están diseñados para verificar que la API sea robusta
+# 6. Usa las variables @testEmail, @testName, @testPassword para personalizar las pruebas
+# 7. El @userId se actualiza automáticamente cuando creas un usuario
+# 8. Los tokens @accessToken y @refreshToken se obtienen del login
+# 9. Los tokens @verificationToken y @resetToken se obtienen de los emails
+
+# ===========================================
+# COMANDOS ÚTILES
+# ===========================================
+
+# Verificar que el servidor esté funcionando:
+# curl http://localhost:8080/health
+
+# Ejecutar migraciones:
+# docker-compose exec -T app bash -c "cd /var/www/html && php scripts/migrate.php"
+
+# Ver logs del servidor:
+# docker-compose logs -f app
+
+# Reiniciar el servidor:
+# docker-compose restart app
+
+# Ejecutar pruebas:
+# ./scripts/test-api.sh

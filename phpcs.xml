@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="EMIT Auth API DDD">
+    <description>Coding standard for EMIT Auth API with DDD architecture</description>
+
+    <!-- Files to check -->
+    <file>src</file>
+    <file>tests</file>
+    <file>public</file>
+    <file>scripts</file>
+
+    <!-- Exclude files -->
+    <exclude-pattern>vendor</exclude-pattern>
+    <exclude-pattern>coverage</exclude-pattern>
+    <exclude-pattern>postman-reports</exclude-pattern>
+
+    <!-- Use PSR-12 standard -->
+    <rule ref="PSR12"/>
+
+    <!-- Additional rules -->
+    <rule ref="Generic.Files.LineEndings">
+        <properties>
+            <property name="eolChar" value="\n"/>
+        </properties>
+    </rule>
+
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="140"/>
+        </properties>
+    </rule>
+
+    <rule ref="Squiz.Commenting.FunctionComment">
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamComment"/>
+    </rule>
+
+    <rule ref="Squiz.Commenting.ClassComment">
+        <exclude name="Squiz.Commenting.ClassComment.Missing"/>
+    </rule>
+</ruleset>

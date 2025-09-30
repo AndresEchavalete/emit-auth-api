@@ -1,0 +1,1072 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-01-26T13:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_1",
+      "parentId": "fld_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/",
+      "name": "🏠 Bienvenida",
+      "description": "Mensaje de bienvenida del sistema",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_2",
+      "parentId": "fld_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/health",
+      "name": "💚 Health Check",
+      "description": "Verificación del estado de salud del sistema",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_cli",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🔐 CLI Token Validation",
+      "description": "Validación de tokens del CLI de facturación",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_cli_validate_valid",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (Válido)",
+      "description": "Validar token del CLI con datos válidos",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_expired",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (Expirado)",
+      "description": "Validar token del CLI que ha expirado",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"expired-token-456\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_inactive",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (Inactivo)",
+      "description": "Validar token del CLI que está inactivo",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"inactive-token-789\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_notfound",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (No Existe)",
+      "description": "Validar token del CLI que no existe",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"invalid-token\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_windows",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (Windows)",
+      "description": "Validar token del CLI en plataforma Windows",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"windows\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_macos",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "🔐 Validar Token CLI (macOS)",
+      "description": "Validar token del CLI en plataforma macOS",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"macos\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_invalid_json",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (JSON Inválido)",
+      "description": "Validar token del CLI con JSON inválido",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"invalid\": \"json\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_missing_token",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (Sin Token)",
+      "description": "Validar token del CLI sin proporcionar token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_missing_useragent",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (Sin User-Agent)",
+      "description": "Validar token del CLI sin User-Agent",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_wrong_useragent",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (User-Agent Incorrecto)",
+      "description": "Validar token del CLI con User-Agent incorrecto",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "curl/7.68.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_invalid_platform",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (Plataforma Inválida)",
+      "description": "Validar token del CLI con plataforma inválida",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": 1695686400,\n  \"platform\": \"invalid-platform\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_validate_invalid_timestamp",
+      "parentId": "fld_cli",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/validate",
+      "name": "❌ Validar Token CLI (Timestamp Inválido)",
+      "description": "Validar token del CLI con timestamp inválido",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"valid-token-123\",\n  \"version\": \"0.3.0\",\n  \"timestamp\": \"invalid-timestamp\",\n  \"platform\": \"linux\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "User-Agent",
+          "value": "emit-cli/0.3.0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_3",
+      "parentId": "fld_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/status",
+      "name": "📊 Status API",
+      "description": "Estado de la API",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_4",
+      "parentId": "fld_2",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/login",
+      "name": "🔐 Login",
+      "description": "Iniciar sesión con email y contraseña",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.testEmail }}\",\n  \"password\": \"{{ _.testPassword }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_5",
+      "parentId": "fld_2",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/register",
+      "name": "👤 Registro de Usuario",
+      "description": "Registrar un nuevo usuario en el sistema",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"{{ _.testName }}\",\n  \"email\": \"{{ _.testEmail }}\",\n  \"password\": \"{{ _.testPassword }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_6",
+      "parentId": "fld_2",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/refresh",
+      "name": "🔄 Refresh Token",
+      "description": "Renovar token de acceso usando refresh token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"refresh_token\": \"{{ _.refreshToken }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_7",
+      "parentId": "fld_2",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/logout",
+      "name": "🚪 Logout",
+      "description": "Cerrar sesión del usuario actual",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_8",
+      "parentId": "fld_2",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/me",
+      "name": "👤 Obtener Usuario Actual",
+      "description": "Obtener información del usuario autenticado",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_9",
+      "parentId": "fld_3",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/verify-email",
+      "name": "📧 Verificar Email",
+      "description": "Verificar dirección de email con token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"{{ _.verificationToken }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_10",
+      "parentId": "fld_3",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/resend-verification",
+      "name": "📧 Reenviar Verificación",
+      "description": "Reenviar email de verificación",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.testEmail }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_11",
+      "parentId": "fld_4",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/forgot-password",
+      "name": "🔑 Forgot Password",
+      "description": "Solicitar reset de contraseña",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.testEmail }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_12",
+      "parentId": "fld_4",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/auth/reset-password",
+      "name": "🔑 Reset Password",
+      "description": "Resetear contraseña con token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"{{ _.resetToken }}\",\n  \"password\": \"NewPassword123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_13",
+      "parentId": "fld_5",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/users/active",
+      "name": "👥 Obtener Usuarios Activos",
+      "description": "Obtener todos los usuarios activos",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_14",
+      "parentId": "fld_5",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/users/{{ _.userId }}",
+      "name": "🔍 Obtener Usuario por ID",
+      "description": "Obtener un usuario específico por su ID",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_15",
+      "parentId": "fld_6",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/health/latest",
+      "name": "📊 Último Estado de Salud",
+      "description": "Obtener el último estado de salud registrado",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_16",
+      "parentId": "fld_7",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/notifications/alert",
+      "name": "🔔 Enviar Alerta",
+      "description": "Enviar una alerta manual al sistema",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"message\": \"Sistema en mantenimiento programado\",\n  \"context\": {\n    \"duration\": \"2 hours\",\n    \"affected_services\": [\"API\", \"Database\", \"Redis\"],\n    \"severity\": \"high\"\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_1",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🏠 Públicos",
+      "description": "Endpoints públicos del sistema",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_2",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🔐 Autenticación",
+      "description": "Endpoints de autenticación y autorización",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_3",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "📧 Verificación de Email",
+      "description": "Endpoints para verificación de email",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_4",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🔑 Recuperación de Contraseña",
+      "description": "Endpoints para recuperación de contraseña",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_5",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "👥 Gestión de Usuarios",
+      "description": "Endpoints para gestión de usuarios",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_6",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "📊 Sistema",
+      "description": "Endpoints de monitoreo del sistema",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_7",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🔔 Notificaciones",
+      "description": "Endpoints de notificaciones",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_1",
+      "parentId": null,
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "EMIT Auth API - DDD",
+      "description": "Colección de requests para la API de autenticación con DDD",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_1",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "Development",
+      "data": {
+        "baseUrl": "http://auth-api.emit.local",
+        "testEmail": "test@example.com",
+        "testName": "Test User",
+        "testPassword": "Password123",
+        "userId": "1",
+        "accessToken": "",
+        "refreshToken": "",
+        "verificationToken": "",
+        "resetToken": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "baseUrl",
+          "testEmail",
+          "testName",
+          "testPassword",
+          "userId",
+          "accessToken",
+          "refreshToken",
+          "verificationToken",
+          "resetToken"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1737892800000,
+      "_type": "environment"
+    },
+    {
+      "_id": "env_2",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "Production",
+      "data": {
+        "baseUrl": "https://api.emit.com",
+        "testEmail": "test@production.com",
+        "testName": "Production Test User",
+        "testPassword": "Production123",
+        "userId": "1",
+        "accessToken": "",
+        "refreshToken": "",
+        "verificationToken": "",
+        "resetToken": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "baseUrl",
+          "testEmail",
+          "testName",
+          "testPassword",
+          "userId",
+          "accessToken",
+          "refreshToken",
+          "verificationToken",
+          "resetToken"
+        ]
+      },
+      "color": "#ff6b6b",
+      "isPrivate": false,
+      "metaSortKey": 1737892800000,
+      "_type": "environment"
+    }
+  ]
+}

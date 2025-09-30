@@ -1,0 +1,22 @@
+---
+description: Reglas de estilo y convenciones para el proyecto
+globs:
+alwaysApply: true
+---
+- Arquitectura: influenciada por DDD en capas
+- Principios de diseño:
+  - SOLID
+  - DRY
+  - KISS
+  - YAGNI
+  - La Ley de Deméter
+  - Separación de responsabilidades
+  - Composición sobre herencia
+  - Encapsulamiento
+  - Código limpio
+  - Testabilidad
+- Convenciones de nombres:
+  - Funciones: camelCase
+  - Variables: camelCase
+  - Estructuras: PascalCase
+  - Archivos: snake_case

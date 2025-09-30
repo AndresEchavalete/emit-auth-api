@@ -1,0 +1,135 @@
+2025-09-27 21:13:40,105 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-27 21:13:40,106 INFO supervisord started with pid 1
+2025-09-27 21:13:41,118 INFO spawned: 'nginx' with pid 7
+2025-09-27 21:13:41,120 INFO spawned: 'php-fpm' with pid 8
+2025-09-27 21:13:42,153 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-27 21:13:42,154 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:35:08,580 WARN received SIGQUIT indicating exit request
+2025-09-28 04:35:08,583 INFO waiting for nginx, php-fpm to die
+2025-09-28 04:35:08,586 INFO stopped: php-fpm (exit status 0)
+2025-09-28 04:35:08,589 INFO stopped: nginx (exit status 0)
+2025-09-28 04:35:09,186 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 04:35:09,188 INFO supervisord started with pid 1
+2025-09-28 04:35:10,190 INFO spawned: 'nginx' with pid 15
+2025-09-28 04:35:10,191 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 04:35:11,222 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:35:11,222 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:41:50,443 INFO reaped unknown pid 63 (exit status 0)
+2025-09-28 04:43:52,581 WARN received SIGQUIT indicating exit request
+2025-09-28 04:43:52,581 INFO waiting for nginx, php-fpm to die
+2025-09-28 04:43:52,588 INFO stopped: php-fpm (exit status 0)
+2025-09-28 04:43:52,593 INFO stopped: nginx (exit status 0)
+2025-09-28 04:48:49,917 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 04:48:49,919 INFO supervisord started with pid 1
+2025-09-28 04:48:50,948 INFO spawned: 'nginx' with pid 7
+2025-09-28 04:48:50,950 INFO spawned: 'php-fpm' with pid 8
+2025-09-28 04:48:52,003 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:48:52,003 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:56:49,876 WARN received SIGQUIT indicating exit request
+2025-09-28 04:56:49,877 INFO waiting for nginx, php-fpm to die
+2025-09-28 04:56:49,887 INFO stopped: php-fpm (exit status 0)
+2025-09-28 04:56:49,889 INFO stopped: nginx (exit status 0)
+2025-09-28 04:56:58,810 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 04:56:58,812 INFO supervisord started with pid 1
+2025-09-28 04:56:59,826 INFO spawned: 'nginx' with pid 7
+2025-09-28 04:56:59,829 INFO spawned: 'php-fpm' with pid 8
+2025-09-28 04:57:00,857 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:57:00,857 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 04:58:10,937 INFO reaped unknown pid 71 (exit status 0)
+2025-09-28 04:59:15,010 INFO reaped unknown pid 130 (exit status 0)
+2025-09-28 04:59:34,034 INFO reaped unknown pid 178 (exit status 0)
+2025-09-28 05:04:13,431 WARN received SIGQUIT indicating exit request
+2025-09-28 05:04:13,431 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:04:13,440 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:04:13,449 INFO stopped: nginx (exit status 0)
+2025-09-28 05:04:13,937 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:04:13,939 INFO supervisord started with pid 1
+2025-09-28 05:04:14,940 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:04:14,942 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:04:15,968 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:04:15,968 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:07:25,625 WARN received SIGQUIT indicating exit request
+2025-09-28 05:07:25,626 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:07:25,636 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:07:25,647 INFO stopped: nginx (exit status 0)
+2025-09-28 05:07:26,117 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:07:26,118 INFO supervisord started with pid 1
+2025-09-28 05:07:27,120 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:07:27,121 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:07:28,144 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:07:28,144 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:09:20,105 WARN received SIGQUIT indicating exit request
+2025-09-28 05:09:20,106 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:09:20,116 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:09:20,123 INFO stopped: nginx (exit status 0)
+2025-09-28 05:09:20,546 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:09:20,547 INFO supervisord started with pid 1
+2025-09-28 05:09:21,549 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:09:21,550 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:09:22,572 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:09:22,572 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:20:24,297 WARN received SIGQUIT indicating exit request
+2025-09-28 05:20:24,298 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:20:24,307 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:20:24,312 INFO stopped: nginx (exit status 0)
+2025-09-28 05:20:24,690 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:20:24,691 INFO supervisord started with pid 1
+2025-09-28 05:20:25,696 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:20:25,699 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:20:26,726 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:20:26,726 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:20:53,861 WARN received SIGQUIT indicating exit request
+2025-09-28 05:20:53,861 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:20:53,870 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:20:53,876 INFO stopped: nginx (exit status 0)
+2025-09-28 05:20:54,292 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:20:54,293 INFO supervisord started with pid 1
+2025-09-28 05:20:55,295 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:20:55,297 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:20:56,324 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:20:56,324 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:21:23,284 WARN received SIGQUIT indicating exit request
+2025-09-28 05:21:23,285 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:21:23,293 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:21:23,299 INFO stopped: nginx (exit status 0)
+2025-09-28 05:21:23,731 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:21:23,732 INFO supervisord started with pid 1
+2025-09-28 05:21:24,734 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:21:24,735 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:21:25,758 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:21:25,758 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:22:28,385 WARN received SIGQUIT indicating exit request
+2025-09-28 05:22:28,388 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:22:28,398 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:22:28,405 INFO stopped: nginx (exit status 0)
+2025-09-28 05:22:28,872 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:22:28,874 INFO supervisord started with pid 1
+2025-09-28 05:22:29,877 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:22:29,879 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:22:30,907 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:22:30,907 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:31:13,904 WARN received SIGQUIT indicating exit request
+2025-09-28 05:31:13,906 INFO waiting for nginx, php-fpm to die
+2025-09-28 05:31:13,913 INFO stopped: php-fpm (exit status 0)
+2025-09-28 05:31:13,918 INFO stopped: nginx (exit status 0)
+2025-09-28 05:31:14,335 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 05:31:14,337 INFO supervisord started with pid 1
+2025-09-28 05:31:15,341 INFO spawned: 'nginx' with pid 15
+2025-09-28 05:31:15,343 INFO spawned: 'php-fpm' with pid 16
+2025-09-28 05:31:16,381 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 05:31:16,381 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 06:04:48,676 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2025-09-28 06:04:48,678 INFO supervisord started with pid 1
+2025-09-28 06:04:49,686 INFO spawned: 'nginx' with pid 7
+2025-09-28 06:04:49,689 INFO spawned: 'php-fpm' with pid 8
+2025-09-28 06:04:50,737 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-28 06:04:50,737 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2025-09-29 05:34:50,639 INFO reaped unknown pid 161 (exit status 0)
+2025-09-29 05:35:21,685 INFO reaped unknown pid 183 (exit status 0)
+2025-09-29 05:36:38,766 INFO reaped unknown pid 205 (exit status 0)
+2025-09-29 05:36:48,778 INFO reaped unknown pid 226 (exit status 0)
+2025-09-29 05:37:39,830 INFO reaped unknown pid 248 (exit status 0)
+2025-09-29 05:37:42,833 INFO reaped unknown pid 270 (exit status 0)
+2025-09-29 05:38:14,865 INFO reaped unknown pid 296 (exit status 0)
+2025-09-29 05:38:46,899 INFO reaped unknown pid 318 (exit status 0)
+2025-09-29 05:38:49,903 INFO reaped unknown pid 339 (exit status 0)

@@ -1,0 +1,1058 @@
+{
+  "version": "1",
+  "name": "EMIT Auth API - DDD",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ],
+  "folders": [
+    {
+      "id": "folder-1",
+      "name": "🏠 Públicos",
+      "items": [
+        {
+          "id": "req-1",
+          "name": "Bienvenida",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-2",
+          "name": "Health Check",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/health",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-cli-validate-valid",
+          "name": "🔐 Validar Token CLI (Válido)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-expired",
+          "name": "🔐 Validar Token CLI (Expirado)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "expired-token-456",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-inactive",
+          "name": "🔐 Validar Token CLI (Inactivo)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "inactive-token-789",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-notfound",
+          "name": "🔐 Validar Token CLI (No Existe)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "invalid-token",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-windows",
+          "name": "🔐 Validar Token CLI (Windows)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "windows"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-macos",
+          "name": "🔐 Validar Token CLI (macOS)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "macos"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-invalid-json",
+          "name": "❌ Validar Token CLI (JSON Inválido)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "invalid": "json"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-missing-token",
+          "name": "❌ Validar Token CLI (Sin Token)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-missing-useragent",
+          "name": "❌ Validar Token CLI (Sin User-Agent)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-wrong-useragent",
+          "name": "❌ Validar Token CLI (User-Agent Incorrecto)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "curl/7.68.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-invalid-platform",
+          "name": "❌ Validar Token CLI (Plataforma Inválida)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": 1695686400,
+              "platform": "invalid-platform"
+            }
+          }
+        },
+        {
+          "id": "req-cli-validate-invalid-timestamp",
+          "name": "❌ Validar Token CLI (Timestamp Inválido)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/validate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "emit-cli/0.3.0"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "valid-token-123",
+              "version": "0.3.0",
+              "timestamp": "invalid-timestamp",
+              "platform": "linux"
+            }
+          }
+        },
+        {
+          "id": "req-3",
+          "name": "Status API",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/status",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-2",
+      "name": "🔐 Autenticación",
+      "items": [
+        {
+          "id": "req-4",
+          "name": "Login",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/login",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "{{testEmail}}",
+              "password": "{{testPassword}}"
+            }
+          }
+        },
+        {
+          "id": "req-5",
+          "name": "Login (Credenciales Incorrectas)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/login",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "{{testEmail}}",
+              "password": "wrongpassword"
+            }
+          }
+        },
+        {
+          "id": "req-6",
+          "name": "Registro de Usuario",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/register",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "name": "{{testName}}",
+              "email": "{{testEmail}}",
+              "password": "{{testPassword}}"
+            }
+          }
+        },
+        {
+          "id": "req-7",
+          "name": "Registro (Datos Inválidos)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/register",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "name": "T",
+              "email": "invalid-email",
+              "password": "123"
+            }
+          }
+        },
+        {
+          "id": "req-8",
+          "name": "Refresh Token",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/refresh",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "refresh_token": "{{refreshToken}}"
+            }
+          }
+        },
+        {
+          "id": "req-9",
+          "name": "Logout",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/logout",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ]
+        },
+        {
+          "id": "req-10",
+          "name": "Obtener Usuario Actual",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/auth/me",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ]
+        },
+        {
+          "id": "req-11",
+          "name": "Obtener Usuario Actual (Sin Token)",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/auth/me"
+        }
+      ]
+    },
+    {
+      "id": "folder-3",
+      "name": "📧 Verificación de Email",
+      "items": [
+        {
+          "id": "req-12",
+          "name": "Verificar Email",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/verify-email",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "{{verificationToken}}"
+            }
+          }
+        },
+        {
+          "id": "req-13",
+          "name": "Verificar Email (Token Inválido)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/verify-email",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "invalid-token"
+            }
+          }
+        },
+        {
+          "id": "req-14",
+          "name": "Reenviar Verificación",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/resend-verification",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "{{testEmail}}"
+            }
+          }
+        },
+        {
+          "id": "req-15",
+          "name": "Reenviar Verificación (Email No Existe)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/resend-verification",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "nonexistent@example.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "folder-4",
+      "name": "🔑 Recuperación de Contraseña",
+      "items": [
+        {
+          "id": "req-16",
+          "name": "Forgot Password",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/forgot-password",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "{{testEmail}}"
+            }
+          }
+        },
+        {
+          "id": "req-17",
+          "name": "Forgot Password (Email No Existe)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/forgot-password",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "nonexistent@example.com"
+            }
+          }
+        },
+        {
+          "id": "req-18",
+          "name": "Reset Password",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/reset-password",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "{{resetToken}}",
+              "password": "NewPassword123"
+            }
+          }
+        },
+        {
+          "id": "req-19",
+          "name": "Reset Password (Token Inválido)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/reset-password",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "invalid-token",
+              "password": "NewPassword123"
+            }
+          }
+        },
+        {
+          "id": "req-20",
+          "name": "Reset Password (Contraseña Inválida)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/reset-password",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "token": "{{resetToken}}",
+              "password": "123"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "folder-5",
+      "name": "👥 Gestión de Usuarios",
+      "items": [
+        {
+          "id": "req-21",
+          "name": "Obtener Usuarios Activos",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/users/active",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-22",
+          "name": "Obtener Usuario por ID",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/users/{{userId}}",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-23",
+          "name": "Obtener Usuario por ID (No Existe)",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/users/999",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-24",
+          "name": "Actualizar Nombre de Usuario",
+          "type": "http",
+          "method": "PUT",
+          "url": "{{baseUrl}}/api/users/{{userId}}/name",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "name": "Usuario Actualizado"
+            }
+          }
+        },
+        {
+          "id": "req-25",
+          "name": "Autenticar Usuario (Endpoint Original)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/users/authenticate",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "email": "{{testEmail}}",
+              "password": "{{testPassword}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "folder-6",
+      "name": "📊 Sistema",
+      "items": [
+        {
+          "id": "req-26",
+          "name": "Último Estado de Salud",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/health/latest",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-27",
+          "name": "Historial de Salud (Última Semana)",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/health/history?from=2025-01-19&to=2025-01-26",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "req-28",
+          "name": "Historial de Salud (Último Mes)",
+          "type": "http",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/health/history?from=2024-12-26&to=2025-01-26",
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-7",
+      "name": "🔔 Notificaciones",
+      "items": [
+        {
+          "id": "req-29",
+          "name": "Enviar Alerta",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/notifications/alert",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "message": "Sistema en mantenimiento programado"
+            }
+          }
+        },
+        {
+          "id": "req-30",
+          "name": "Enviar Alerta con Contexto",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/notifications/alert",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "message": "Mantenimiento programado del servidor",
+              "context": {
+                "duration": "2 hours",
+                "affected_services": ["API", "Database", "Redis"],
+                "severity": "high"
+              }
+            }
+          }
+        },
+        {
+          "id": "req-31",
+          "name": "Notificación de Prueba",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/notifications/test",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-8",
+      "name": "❌ Casos de Error",
+      "items": [
+        {
+          "id": "req-32",
+          "name": "Registro (Email Duplicado)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/register",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {
+              "name": "Another User",
+              "email": "{{testEmail}}",
+              "password": "{{testPassword}}"
+            }
+          }
+        },
+        {
+          "id": "req-33",
+          "name": "Registro (Sin Datos)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/register",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {}
+          }
+        },
+        {
+          "id": "req-34",
+          "name": "Login (Sin Datos)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/login",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {}
+          }
+        },
+        {
+          "id": "req-35",
+          "name": "Refresh Token (Sin Token)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/refresh",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {}
+          }
+        },
+        {
+          "id": "req-36",
+          "name": "Verificar Email (Sin Token)",
+          "type": "http",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/auth/verify-email",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "json": {}
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "id": "env-1",
+      "name": "Development",
+      "variables": [
+        {
+          "name": "baseUrl",
+          "value": "http://auth-api.emit.local"
+        },
+        {
+          "name": "testEmail",
+          "value": "test@example.com"
+        },
+        {
+          "name": "testName",
+          "value": "Test User"
+        },
+        {
+          "name": "testPassword",
+          "value": "Password123"
+        },
+        {
+          "name": "userId",
+          "value": "1"
+        },
+        {
+          "name": "accessToken",
+          "value": ""
+        },
+        {
+          "name": "refreshToken",
+          "value": ""
+        },
+        {
+          "name": "verificationToken",
+          "value": ""
+        },
+        {
+          "name": "resetToken",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "env-2",
+      "name": "Production",
+      "variables": [
+        {
+          "name": "baseUrl",
+          "value": "https://api.emit.com"
+        },
+        {
+          "name": "testEmail",
+          "value": "test@production.com"
+        },
+        {
+          "name": "testName",
+          "value": "Production Test User"
+        },
+        {
+          "name": "testPassword",
+          "value": "Production123"
+        },
+        {
+          "name": "userId",
+          "value": "1"
+        },
+        {
+          "name": "accessToken",
+          "value": ""
+        },
+        {
+          "name": "refreshToken",
+          "value": ""
+        },
+        {
+          "name": "verificationToken",
+          "value": ""
+        },
+        {
+          "name": "resetToken",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

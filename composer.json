@@ -1,0 +1,57 @@
+{
+    "name": "emit-auth/api-ddd",
+    "description": "API de autenticación con DDD",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Andres",
+            "email": "andres@example.com"
+        }
+    ],
+    "require": {
+        "slimseed/framework": "^0.2.1-beta",
+        "vlucas/phpdotenv": "^5.6",
+        "predis/predis": "^3.2",
+        "symfony/yaml": "^7.3",
+        "doctrine/migrations": "^3.9"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.4",
+        "phpstan/phpstan": "^1.10",
+        "squizlabs/php_codesniffer": "^3.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "SlimSeed\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SlimSeed\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "migrate": "vendor/bin/doctrine-migrations --configuration=migrations.yaml --db-configuration=db-config.php migrations:migrate --no-all-or-nothing",
+        "migrate:status": "vendor/bin/doctrine-migrations --configuration=migrations.yaml --db-configuration=db-config.php migrations:status",
+        "migrate:generate": "vendor/bin/doctrine-migrations --configuration=migrations.yaml --db-configuration=db-config.php migrations:generate",
+        "reset-db": "php scripts/reset-db.php",
+        "test": "phpunit",
+        "test-coverage": "phpunit --coverage-html coverage",
+        "test-unit": "phpunit tests/Unit",
+        "test-integration": "phpunit tests/Integration",
+        "cs-fix": "phpcbf",
+        "cs-check": "phpcs",
+        "stan": "phpstan analyse src --level 8",
+        "test-api": "./scripts/test-api.sh",
+        "logs": "if [ -f /.dockerenv ]; then ./scripts/logs-container.sh; else ./scripts/view-logs.sh; fi",
+        "logs-follow": "if [ -f /.dockerenv ]; then ./scripts/logs-container.sh --follow; else ./scripts/view-logs.sh --follow; fi",
+        "logs-error": "if [ -f /.dockerenv ]; then ./scripts/logs-container.sh --error; else ./scripts/view-logs.sh --error; fi",
+        "logs-auth": "if [ -f /.dockerenv ]; then ./scripts/logs-container.sh --auth; else ./scripts/view-logs.sh --auth; fi",
+        "logs-clear": "if [ -f /.dockerenv ]; then ./scripts/logs-container.sh --clear; else ./scripts/view-logs.sh --clear; fi",
+        "benchmark": "./scripts/benchmark.sh",
+        "benchmark:advanced": "./scripts/benchmark-advanced.sh",
+        "benchmark:install-tools": "./scripts/install-benchmark-tools.sh",
+        "benchmark:create-laravel": "./scripts/create-laravel-benchmark.sh"
+    }
+}

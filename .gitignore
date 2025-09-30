@@ -1,0 +1,54 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.testing
+
+# Logs
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Cache
+/storage/cache/*
+!/storage/cache/.gitkeep
+
+# Database
+*.sqlite
+*.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Composer
+composer.lock
+
+# Docker
+.docker/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Coverage reports
+/coverage/
+/phpunit.xml
+
+# Backup files
+*.backup
+*.bak
+
+# Runtime files
+/storage/runtime/*
+!/storage/runtime/.gitkeep
