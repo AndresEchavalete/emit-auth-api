@@ -6,6 +6,7 @@ namespace SlimSeed\Infrastructure\Services;
 
 use SlimSeed\Domain\Services\TokenGenerationServiceInterface;
 use SlimSeed\Domain\Repositories\TokenRepositoryInterface;
+use SlimSeed\Domain\Entities\Token;
 use SlimSeed\Infrastructure\Persistence\Doctrine\TokenEntity;
 use Psr\Log\LoggerInterface;
 
@@ -22,7 +23,7 @@ class TokenGenerationService implements TokenGenerationServiceInterface
         int $expiresInDays = 30,
         string $createdBy = 'system',
         ?string $notes = null
-    ): TokenEntity {
+    ): Token {
         $this->validateTokenParameters($clientName, $expiresInDays);
 
         // Generar UUID v4
@@ -53,7 +54,16 @@ class TokenGenerationService implements TokenGenerationServiceInterface
             'created_by' => $createdBy
         ]);
 
-        return $tokenEntity;
+        // Convertir a entidad de dominio
+        return new Token(
+            token: $token,
+            clientName: $clientName,
+            createdAt: $tokenEntity->getCreatedAt(),
+            expiresAt: $tokenEntity->getExpiresAt(),
+            isActive: $tokenEntity->isActive(),
+            createdBy: $createdBy,
+            notes: $notes
+        );
     }
 
     public function validateTokenParameters(string $clientName, int $expiresInDays): bool

@@ -7,6 +7,7 @@ namespace SlimSeed\Presentation\Controllers;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use SlimSeed\Domain\Services\TokenGenerationServiceInterface;
+use SlimSeed\Domain\Entities\Token;
 use SlimSeed\Shared\Responses\ApiResponse;
 use SlimSeed\Shared\Exceptions\ValidationException;
 use SlimSeed\Shared\Exceptions\UnauthorizedException;

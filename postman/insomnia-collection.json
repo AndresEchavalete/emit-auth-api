@@ -61,6 +61,259 @@
       "_type": "request"
     },
     {
+      "_id": "fld_token_gen",
+      "parentId": "wrk_1",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "name": "🔑 Token Generation",
+      "description": "Generación de tokens CLI para autenticación",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1737892800000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_token_gen_valid",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "✅ Generar Token (Válido)",
+      "description": "Generar token CLI con datos válidos",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente de Prueba\",\n  \"expires_in_days\": 30,\n  \"created_by\": \"admin\",\n  \"notes\": \"Token de prueba para desarrollo\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_no_notes",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "📝 Generar Token (Sin Notas)",
+      "description": "Generar token CLI sin notas",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente Sin Notas\",\n  \"expires_in_days\": 7,\n  \"created_by\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_long",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "📅 Generar Token (Larga Duración)",
+      "description": "Generar token CLI con expiración de 365 días",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente de Larga Duración\",\n  \"expires_in_days\": 365,\n  \"created_by\": \"admin\",\n  \"notes\": \"Token para integración de larga duración\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_no_auth",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "🚫 Generar Token (Sin Auth)",
+      "description": "Intentar generar token sin autorización",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente Sin Auth\",\n  \"expires_in_days\": 30\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_invalid_name",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "❌ Generar Token (Sin Nombre)",
+      "description": "Intentar generar token sin nombre de cliente",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"expires_in_days\": 30,\n  \"created_by\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_invalid_days",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "❌ Generar Token (Días Negativos)",
+      "description": "Intentar generar token con días negativos",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente Inválido\",\n  \"expires_in_days\": -5,\n  \"created_by\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_token_gen_invalid_long",
+      "parentId": "fld_token_gen",
+      "modified": 1737892800000,
+      "created": 1737892800000,
+      "url": "{{ _.baseUrl }}/api/tokens",
+      "name": "❌ Generar Token (Muy Largo)",
+      "description": "Intentar generar token con expiración muy larga",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"client_name\": \"Cliente Inválido\",\n  \"expires_in_days\": 500,\n  \"created_by\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.accessToken }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1737892800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
       "_id": "fld_cli",
       "parentId": "wrk_1",
       "modified": 1737892800000,

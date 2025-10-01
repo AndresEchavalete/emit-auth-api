@@ -317,6 +317,27 @@ storage/logs/
 4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
+## 📖 Documentación
+
+Toda la documentación del proyecto está organizada en el directorio [`docs/`](docs/):
+
+### **📑 [Índice Completo de Documentación](docs/README.md)**
+
+#### **Guías de Implementación**
+- [📐 Arquitectura Detallada](docs/ARCHITECTURE.md) - Diseño y patrones del sistema
+- [🔧 Receta de Instalación](docs/INSTALL-RECIPE.md) - Guía paso a paso de instalación
+- [⚡ Cambios del Framework](docs/FRAMEWORK-CHANGES.md) - Evolución y mejoras del framework
+
+#### **Sistemas Específicos**
+- [🔑 Sistema de Tokens CLI](docs/CLI-TOKEN-SYSTEM.md) - Validación de tokens para CLI
+- [🎯 API de Generación de Tokens](docs/TOKEN-GENERATION-API.md) - Endpoint para generar tokens
+- [🗄️ Estructura de Persistencia](docs/PERSISTENCE-STRUCTURE.md) - Organización de la capa de datos
+
+#### **Análisis y Rendimiento**
+- [📊 Benchmarks](docs/BENCHMARK.md) - Resultados de pruebas de rendimiento
+- [🎓 Lecciones Aprendidas](docs/LESSONS-LEARNED.md) - Aprendizajes del desarrollo
+- [🗺️ Roadmap](docs/ROADMAP.md) - Futuro del proyecto
+
 ## 📄 Licencia
 
 Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
